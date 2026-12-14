@@ -3,16 +3,24 @@ services:
     name: medisync2-api
     runtime: node
     plan: free
-    rootDir: backend
+    # Deploy the hardened CE2 backend (Phase 2A security fixes + Phase 2B test
+    # suite), not the original backend/ copy. Takes effect only once CE2/ is
+    # committed and pushed: a Blueprint pointing at a folder that is not in the
+    # repository fails its build.
+    rootDir: CE2
     buildCommand: npm install
     startCommand: npm start
     healthCheckPath: /api/health
     envVars:
       - key: NODE_ENV
         value: production
+      # Set these in the Render dashboard (sync: false = never stored in git).
       - key: MONGODB_URI
         sync: false
       - key: JWT_SECRET
         sync: false
+      # Comma-separated, exact browser origins. Blueprint sync overwrites
+      # dashboard edits to this key, so add future frontend origins here:
+      #   http://localhost:8080,https://kansal-dhruv3125.github.io,https://<ce1-host>
       - key: CLIENT_URL
-        value: https://medisync2.onrender.com
+        value: https://kansal-dhruv3125.github.io
