@@ -27,3 +27,6 @@ Thumbs.db
 *.pid
 
 /backend/.env
+
+# Local-only React frontend (excluded from GitHub repo)
+FE/
